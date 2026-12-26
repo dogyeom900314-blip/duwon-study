@@ -1,0 +1,23 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="두원"><title>두원 · 영어와 일본어</title><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./duwon-180.png"><link rel="icon" href="./duwon-192.png">
+<style>*{box-sizing:border-box}body{margin:0;background:#f4f7fc;color:#10274d;font:16px/1.6 system-ui;word-break:keep-all}main{max-width:450px;margin:auto;padding:8vh 24px}img{border-radius:23%}h1{font-size:32px;letter-spacing:-1px;margin:8px 0 24px}section{background:white;padding:22px;border-radius:23px}p{color:#475975;margin:8px 0 16px}button,a{display:block;width:100%;padding:15px;border:none;background:#0744ac;color:white;border-radius:15px;text-align:center;font:bold 16px system-ui;text-decoration:none;cursor:pointer}#apk{background:#e2edff;color:#053b95;margin-top:12px}small{display:block;color:#5e708d;margin:16px 4px} [hidden]{display:none!important}</style>
+<main><img src="duwon-180.png" width="82" alt=""><h1>duwon</h1><section><strong id="heading">초대 링크를 확인하고 있어요</strong><p id="msg"></p><button id="learn" hidden>바로 학습하기</button><button id="apk" hidden>갤럭시용 APK 받기</button></section><small>영어 · 일본어 생활 회화<br>학습 기록은 이 기기에 저장됩니다.</small></main>
+<script type="module">
+const el=id=>document.getElementById(id), title=el('heading'),msg=el('msg'),learn=el('learn'),apk=el('apk')
+const standalone=navigator.standalone||matchMedia('(display-mode: standalone)').matches
+async function init(){
+const token=location.hash.slice(1)||localStorage.duwonInvite||document.cookie.split('; ').find(x=>x.startsWith('duwonInvite='))?.split('=')[1]
+if(!token){title.textContent='초대 링크가 필요해요';msg.textContent='받은 링크 전체를 Safari에서 열어 주세요.';return}
+const key=await crypto.subtle.importKey('raw',Uint8Array.from(atob(token.replaceAll('-','+').replaceAll('_','/')+'='),x=>x.charCodeAt(0)),'AES-GCM',false,['decrypt'])
+async function unpack(file){let r=await fetch(file);if(!r.ok)throw Error();let bytes=new Uint8Array(await r.arrayBuffer());return crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.slice(0,12)},key,bytes.slice(12))}
+const html=new TextDecoder().decode(await unpack('study.bin?v=words1'))
+localStorage.duwonInvite=token
+document.cookie='duwonInvite='+token+'; Max-Age=31536000; Secure; SameSite=Strict; Path=/duwon-study/'
+function openStudy(){document.open();document.write(html);document.close()}
+if(standalone)return openStudy()
+title.textContent='아이폰에 두원 설치하기'
+msg.textContent='Safari에서 이 페이지를 열고 공유 버튼을 누르세요. 홈 화면에 추가를 선택하고 웹 앱으로 열기를 켠 뒤 추가를 누르세요.'
+learn.hidden=false;learn.onclick=openStudy
+if(!/iPhone|iPad|iPod/.test(navigator.userAgent)){apk.hidden=false;apk.onclick=async()=>{apk.disabled=true;apk.textContent='설치 파일 준비 중…';try{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([await unpack('galaxy.bin')],{type:'application/vnd.android.package-archive'}));a.download='duwon.apk';a.textContent='duwon.apk 다운로드';apk.replaceWith(a);a.click()}catch{apk.disabled=false;apk.textContent='다시 받기'}}}
+}
+init().catch(()=>{title.textContent='초대를 확인할 수 없어요';msg.textContent='인터넷 연결을 확인하고 원래 초대 링크로 다시 열어 주세요.'})
+</script></html>
