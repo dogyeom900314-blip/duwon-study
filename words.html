@@ -1,6 +1,6 @@
 <!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="두원"><title>두원 · 영어와 일본어</title><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./duwon-180.png"><link rel="icon" href="./duwon-192.png">
 <style>*{box-sizing:border-box}body{margin:0;background:#f4f7fc;color:#10274d;font:16px/1.6 system-ui;word-break:keep-all}main{max-width:450px;margin:auto;padding:8vh 24px}img{border-radius:23%}h1{font-size:32px;letter-spacing:-1px;margin:8px 0 24px}section{background:white;padding:22px;border-radius:23px}p{color:#475975;margin:8px 0 16px}button,a{display:block;width:100%;padding:15px;border:none;background:#0744ac;color:white;border-radius:15px;text-align:center;font:bold 16px system-ui;text-decoration:none;cursor:pointer}#apk{background:#e2edff;color:#053b95;margin-top:12px}small{display:block;color:#5e708d;margin:16px 4px} [hidden]{display:none!important}</style>
-<main><img src="duwon-180.png" width="82" alt=""><h1>duwon</h1><section><strong id="heading">초대 링크를 확인하고 있어요</strong><p id="msg"></p><button id="learn" hidden>승인 확인 · 학습 시작</button><button id="apk" hidden>갤럭시 · 두원 학습 설치</button></section><small>영어 · 일본어 생활 회화<br>도겸님의 기기 승인이 필요합니다. 아이폰은 홈 화면에 추가한 후, 갤럭시는 앱을 설치한 후 신청하세요.</small></main>
+<main><img src="duwon-180.png" width="82" alt=""><h1>duwon</h1><section><strong id="heading">초대 링크를 확인하고 있어요</strong><p id="msg"></p><button id="learn" hidden>가입 신청 · 학습 시작</button><button id="apk" hidden>갤럭시 · 두원 단어 설치</button></section><small>영어 · 일본어 생활 회화<br>도겸님의 기기 승인이 필요합니다. 아이폰은 홈 화면에 추가한 후, 갤럭시는 앱을 설치한 후 신청하세요.</small></main>
 <script type="module">
 const el=id=>document.getElementById(id), title=el('heading'),msg=el('msg'),learn=el('learn'),apk=el('apk')
 const standalone=navigator.standalone||matchMedia('(display-mode: standalone)').matches
@@ -43,7 +43,7 @@ if(standalone)return openStudy()
 title.textContent='아이폰에 두원 설치하기'
 msg.textContent='Safari에서 이 페이지를 열고 공유 버튼을 누르세요. 홈 화면에 추가를 선택하고 웹 앱으로 열기를 켠 뒤 추가를 누르세요.'
 learn.hidden=false;learn.onclick=openStudy
-if(!/iPhone|iPad|iPod/.test(navigator.userAgent)){apk.hidden=false;apk.onclick=async()=>{apk.disabled=true;apk.textContent='설치 파일 준비 중…';try{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([await unpack('galaxy2.bin')],{type:'application/vnd.android.package-archive'}));a.download='duwon-family.apk';a.textContent='두원 학습 다운로드';apk.replaceWith(a);a.click()}catch{apk.disabled=false;apk.textContent='다시 받기'}}}
+if(!/iPhone|iPad|iPod/.test(navigator.userAgent)){apk.hidden=false;apk.onclick=async()=>{apk.disabled=true;apk.textContent='설치 파일 준비 중…';try{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([await unpack('galaxy4.bin')],{type:'application/vnd.android.package-archive'}));a.download='duwon-lock.apk';a.textContent='두원 학습 다운로드';apk.replaceWith(a);a.click()}catch{apk.disabled=false;apk.textContent='다시 받기'}}}
 }
 init().catch(()=>{title.textContent='초대를 확인할 수 없어요';msg.textContent='인터넷 연결을 확인하고 원래 초대 링크로 다시 열어 주세요.'})
 </script></html>
